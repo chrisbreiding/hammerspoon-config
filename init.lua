@@ -50,6 +50,10 @@ hs.hotkey.bind({"cmd", "alt", "ctrl"}, "D", showArrangeChooser)
 hs.loadSpoon("ReloadConfiguration")
 spoon.ReloadConfiguration:start()
 
+---------------------------
+-- Hammerspoon Shortcuts --
+---------------------------
+
 -- Shows a menu UI with what shortcuts are available for Hammerspoon
 hs.hotkey.bind({"cmd", "alt", "ctrl"}, "H", function()
   local shortcuts = {
