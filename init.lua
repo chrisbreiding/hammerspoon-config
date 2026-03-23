@@ -112,19 +112,27 @@ function checkCameras()
   end
 end
 
--- check already connected cameras
-for k, camera in pairs(hs.camera.allCameras()) do
-  stopConfigureAndStartPropertyWatcher(camera)
-end
-
--- watch for cameras being added or removed
-hs.camera.setWatcherCallback(function(camera, state)
-  if state == 'Added' then
+function setupCameraLightAutomation()
+  -- check already connected cameras
+  for k, camera in pairs(hs.camera.allCameras()) do
     stopConfigureAndStartPropertyWatcher(camera)
   end
-  checkCameras()
-end)
-hs.camera.startWatcher()
 
--- check cameras on startup
-checkCameras()
+  -- watch for cameras being added or removed
+  hs.camera.setWatcherCallback(function(camera, state)
+    if state == 'Added' then
+      stopConfigureAndStartPropertyWatcher(camera)
+    end
+    checkCameras()
+  end)
+  hs.camera.startWatcher()
+
+  -- check cameras on startup
+  checkCameras()
+end
+
+local supportConfig = hs.json.read("~/.hammerspoon-support.json")
+
+if supportConfig and supportConfig.cameraLightAutomation then
+  setupCameraLightAutomation()
+end
