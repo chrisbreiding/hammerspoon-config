@@ -46,8 +46,14 @@ hs.hotkey.bind({"cmd", "alt", "ctrl"}, "D", showArrangeChooser)
 -- Configuration Reloading --
 -----------------------------
 
--- Automatically reloads the Hammerspoon config
 hs.loadSpoon("ReloadConfiguration")
+
+spoon.ReloadConfiguration.watch_paths = {
+  hs.configdir, -- Default config directory (~/.hammerspoon/)
+  "~/.hammerspoon-support.json" -- Support config
+}
+
+-- Watches and reloads the Hammerspoon config when the files above change
 spoon.ReloadConfiguration:start()
 
 ---------------------------
