@@ -47,13 +47,6 @@ hs.hotkey.bind({"cmd", "alt", "ctrl"}, "D", showArrangeChooser)
 -----------------------------
 
 hs.loadSpoon("ReloadConfiguration")
-
-spoon.ReloadConfiguration.watch_paths = {
-  hs.configdir, -- Default config directory (~/.hammerspoon/)
-  "~/.hammerspoon-support.json" -- Support config
-}
-
--- Watches and reloads the Hammerspoon config when the files above change
 spoon.ReloadConfiguration:start()
 
 ---------------------------
@@ -137,8 +130,8 @@ function setupCameraLightAutomation()
   checkCameras()
 end
 
-local supportConfig = hs.json.read("~/.hammerspoon-support.json")
+local localConfig = hs.json.read(hs.configdir .. "/config.json")
 
-if supportConfig and supportConfig.cameraLightAutomation then
+if localConfig and localConfig.supportsCameraLightAutomation then
   setupCameraLightAutomation()
 end
