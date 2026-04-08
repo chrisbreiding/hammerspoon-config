@@ -94,7 +94,7 @@ function obj:_buildArrangement()
             wv:focus()
 
             if k == 1 then
-                local buttonPressed, name = hs.dialog.textPrompt("Name this monitor", "", "e.g., " .. v:name(), "OK", "Cancel")
+                local buttonPressed, name = hs.dialog.textPrompt("Name this monitor", "", v:name(), "OK", "Cancel")
                 if buttonPressed == "OK" and name ~= "" then
                     arrangement[monitorUUID]['Monitor Name'] = name
                 end
